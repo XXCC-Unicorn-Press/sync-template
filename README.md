@@ -7,7 +7,7 @@
 - **Rapid Initialization**: Quickly create new projects from a template repository using `git clone --depth 1`.
 - **Auto-configuration**: Automatically sets the template repository as a remote named `template`.
 - **Shortcut Support**: Use `gh:<owner>/<repo>` for GitHub or `glab:<owner>/<repo>` for GitLab shortcuts.
-- **Smart Synchronization**: Fetches and merges updates from the template repository via `git fetch` and `git merge`.
+- **Smart Synchronization**: Fetches and merges updates from the template repository via `git fetch` and `git merge` (supports unrelated histories).
 - **.syncignore Protection**: Automatically applies ignore rules after merging to ensure specific files or directories remain in their local state (supports recursive directories).
 - **Safety Checks**: Automatically verifies the working tree for uncommitted or untracked files before syncing to prevent accidental data loss.
 
@@ -82,7 +82,7 @@ sync-template sync --branch develop
 
 1. **Workflow Check**: Ensures there are no uncommitted or untracked changes in the current branch.
 2. **Fetch Updates**: Executes `git fetch template`.
-3. **Merge Attempt**: Executes `git merge --no-commit template/<branch>`.
+3. **Merge Attempt**: Executes `git merge --no-commit --allow-unrelated-histories template/<branch>`.
 4. **Apply Ignore Logic**:
    - Traverses all paths matched by `.syncignore`.
    - If a path existed before the sync, it uses `git checkout HEAD` to restore its content and automatically resolve conflicts.
