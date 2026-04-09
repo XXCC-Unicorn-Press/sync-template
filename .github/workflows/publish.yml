@@ -34,7 +34,7 @@ jobs:
     needs: test
     permissions:
       id-token: write
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
@@ -48,3 +48,8 @@ jobs:
         run: poetry build
       - name: Publish package to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
