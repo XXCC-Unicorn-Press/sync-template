@@ -7,8 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Added `sync --dry-run` to preview incoming template changes.
+- Added automatic detection of the template repository's default branch.
+
 ### Changed
 - Migrated dependency management, package builds, and CI to uv.
+- Updating an existing template remote now preserves its settings and tracking refs.
+- Improved CLI error reporting and Git operation checks.
+
+### Fixed
+- Read `.syncignore` before merging, with Git-compatible parent directory negation rules.
+- Return a non-zero exit status when merge conflicts remain unresolved.
+- Protect ignored local files from incoming changes and preserve pre-existing empty directories.
+- Restore only changed protected paths, including file/directory replacements and literal filenames.
 
 ## [0.2.3] - 2026-04-09
 

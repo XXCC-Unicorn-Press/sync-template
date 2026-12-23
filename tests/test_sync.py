@@ -1,6 +1,4 @@
 import os
-import shutil
-import tempfile
 import unittest.mock as mock
 from pathlib import Path
 
@@ -13,10 +11,8 @@ from sync_template.main import init
 
 
 @pytest.fixture
-def temp_dir():
-    dir_path = tempfile.mkdtemp()
-    yield Path(dir_path)
-    shutil.rmtree(dir_path)
+def temp_dir(tmp_path):
+    return tmp_path
 
 
 def test_init_existing_repo(temp_dir):
