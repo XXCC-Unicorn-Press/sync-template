@@ -13,18 +13,18 @@
 
 ## Installation
 
-Ensure your system has Python 3.13+ and Git installed.
+Ensure your system has [uv](https://docs.astral.sh/uv/) and Git installed. uv can manage the required Python version (3.13+).
 
-To install via pip (after publishing):
+To install from PyPI:
 ```bash
-pip install sync-template
+uv tool install sync-template
 ```
 
-To install from source (using Poetry):
+To install from source:
 ```bash
-git clone https://github.com/your-username/sync-template.git
+git clone https://github.com/XXCC-Unicorn-Press/sync-template.git
 cd sync-template
-poetry install
+uv tool install .
 ```
 
 ## Usage
@@ -92,11 +92,14 @@ sync-template sync --branch develop
 
 ## Development & Contribution
 
-This project uses [Poetry](https://python-poetry.org/) for dependency management.
+This project uses uv for dependency management and builds. Run `uv sync --locked` from the project root to set up the development environment.
 
-- **Run Tests**: `poetry run pytest`
-- **Linting Check**: `poetry run ruff check .`
-- **Format Code**: `poetry run ruff format .`
+- **Run CLI**: `uv run sync-template --help`
+- **Run Tests**: `uv run pytest`
+- **Linting Check**: `uv run ruff check .`
+- **Format Code**: `uv run ruff format .`
+- **Install Git Hooks**: `uv run pre-commit install --hook-type pre-commit --hook-type pre-push`
+- **Build Package**: `uv build`
 
 ## License
 

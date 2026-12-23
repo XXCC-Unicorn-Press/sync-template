@@ -91,10 +91,6 @@ ipython_config.py
 #   fail to install them.
 #Pipfile.lock
 
-# poetry
-#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
-#poetry.lock
-
 # pdm
 .pdm.toml
 .pdm-python
