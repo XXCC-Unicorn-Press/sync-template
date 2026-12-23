@@ -9,7 +9,7 @@ def get_syncignore_spec(root_dir: Path) -> GitIgnoreSpec:
     if not ignore_file.exists():
         return GitIgnoreSpec.from_lines([])
 
-    with ignore_file.open(encoding="utf-8") as f:
+    with ignore_file.open(encoding="utf-8-sig") as f:
         return GitIgnoreSpec.from_lines(f)
 
 

@@ -7,19 +7,24 @@ repos:
       - id: check-yaml
       - id: check-added-large-files
 
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.9.9
-    hooks:
-      - id: ruff
-        args: [--fix]
-      - id: ruff-format
-
   - repo: local
     hooks:
+      - id: ruff
+        name: ruff
+        entry: uv run --locked ruff check --fix --force-exclude --
+        language: system
+        types_or: [python, pyi]
+        stages: [pre-commit]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --locked ruff format --force-exclude --
+        language: system
+        types_or: [python, pyi]
+        stages: [pre-commit]
       - id: pytest
         name: pytest
         entry: uv run --locked pytest
         language: system
-        types: [python]
         pass_filenames: false
+        always_run: true
         stages: [pre-push]

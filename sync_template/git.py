@@ -259,7 +259,7 @@ class GitManager:
 
         try:
             changed = self.repo.git.diff(
-                "--name-only", "--no-renames", "-z", head.hexsha, "--"
+                "--cached", "--name-only", "--no-renames", "-z", head.hexsha, "--"
             )
             changed_paths = set(changed.split("\0")) - {""}
             changed_paths.update(self.repo.index.unmerged_blobs())

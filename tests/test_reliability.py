@@ -153,6 +153,20 @@ def test_ignored_local_file_is_not_overwritten(tmp_path, monkeypatch):
     assert not Path(project.git_dir, "MERGE_HEAD").exists()
 
 
+def test_ignored_directory_contents_survive_an_incoming_file(tmp_path, monkeypatch):
+    template, project = template_project(tmp_path, {".gitignore": "generated/\n"})
+    local_file = Path(project.working_dir, "generated", "local.txt")
+    local_file.parent.mkdir()
+    local_file.write_text("local\n")
+    commit_files(template, {"generated": "template file\n"}, "Add template file")
+
+    result = run_sync(project, monkeypatch)
+
+    assert result.exit_code == 1
+    assert "collide with ignored local files" in result.output
+    assert local_file.read_text() == "local\n"
+
+
 def test_protected_file_and_directory_type_changes(tmp_path, monkeypatch):
     template, project = template_project(
         tmp_path,
@@ -232,6 +246,11 @@ def test_syncignore_matches_git_negation_rules(tmp_path, patterns, path):
     assert is_ignored(path, get_syncignore_spec(root)) == ignored_by_git
 
 
+def test_syncignore_accepts_utf8_bom(tmp_path):
+    (tmp_path / ".syncignore").write_text("local.txt\n", encoding="utf-8-sig")
+    assert is_ignored("local.txt", get_syncignore_spec(tmp_path))
+
+
 def test_default_branch_and_read_only_preview(tmp_path, monkeypatch):
     template, project = template_project(
         tmp_path,
@@ -247,7 +266,7 @@ def test_default_branch_and_read_only_preview(tmp_path, monkeypatch):
         "Default branch update",
     )
     original_head = project.head.commit
-    original_index = Path(project.git_dir, "index").read_bytes()
+    original_index = project.git.ls_files("--stage", "-z")
 
     preview = run_sync(project, monkeypatch, "--dry-run")
     assert preview.exit_code == 0, preview.output
@@ -257,7 +276,7 @@ def test_default_branch_and_read_only_preview(tmp_path, monkeypatch):
     assert "feature.txt" not in preview.output
     assert not Path(project.working_dir, "develop.txt").exists()
     assert project.head.commit == original_head
-    assert Path(project.git_dir, "index").read_bytes() == original_index
+    assert project.git.ls_files("--stage", "-z") == original_index
     assert not Path(project.git_dir, "MERGE_HEAD").exists()
 
     preview = run_sync(project, monkeypatch, "--dry-run", "--branch", "feature")

@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Migrated dependency management, package builds, and CI to uv.
 - Updating an existing template remote now preserves its settings and tracking refs.
 - Improved CLI error reporting and Git operation checks.
+- Added cross-platform test and lint coverage in CI, checked release tag versions, and separated building from publishing and GitHub release creation.
 
 ### Fixed
 - Read `.syncignore` before merging, with Git-compatible parent directory negation rules.
